@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --panel: rgba(15, 23, 42, 0.72);
+      --line: rgba(255, 255, 255, 0.18);
+      --rose: #fb7185;
+      --gold: #facc15;
+      --cyan: #22d3ee;
+      --green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(251, 113, 133, 0.38), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.34), transparent 26%),
+        radial-gradient(circle at 64% 86%, rgba(52, 211, 153, 0.28), transparent 30%),
+        linear-gradient(135deg, #111827 0%, #312e81 45%, #0f172a 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 82%);
+    }
+
+    main {
+      width: min(92vw, 820px);
+      padding: clamp(28px, 6vw, 72px);
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(24px) saturate(140%);
+      text-align: center;
+      isolation: isolate;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 27px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--rose), var(--gold), var(--cyan), var(--green));
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 12vw, 8.7rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(90deg, #ffffff, #fef3c7 32%, #a5f3fc 67%, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 12px 30px rgba(34, 211, 238, 0.2));
+    }
+
+    p {
+      max-width: 560px;
+      margin: 26px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .sparkles {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .sparkles i {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--color);
+      box-shadow: 0 0 24px var(--color);
+      animation: pulse 1.8s ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(-10px) scale(1.2);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A tiny page with big entrance energy</p>
+    <h1>Hello <span>World</span></h1>
+    <p>Welcome to a glossy little corner of the web, complete with luminous colors, glassy depth, and just enough sparkle to feel special.</p>
+    <div class="sparkles" aria-hidden="true">
+      <i style="--color: #fb7185; --delay: 0s"></i>
+      <i style="--color: #facc15; --delay: 0.15s"></i>
+      <i style="--color: #22d3ee; --delay: 0.3s"></i>
+      <i style="--color: #34d399; --delay: 0.45s"></i>
+    </div>
+  </main>
+</body>
+</html>
